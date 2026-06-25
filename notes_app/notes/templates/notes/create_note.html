@@ -1,0 +1,10 @@
+<form action="{% url 'create' %}" method="post">
+    {% csrf_token %}
+
+    <div>
+        <label for="{{ form.note_text.id_for_label }}">Note text</label>
+        {{ form.note_text }}
+    </div>
+    
+    <button type="submit">Create</button>
+</form>
