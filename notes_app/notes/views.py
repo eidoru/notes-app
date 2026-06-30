@@ -6,35 +6,35 @@ from .forms import NoteForm
 from .models import Note
 
 
-def index(request):
+def note_list(request):
     note_list = Note.objects.order_by("-pub_date")
     context = {"note_list": note_list}
 
-    return render(request, "notes/index.html", context)
+    return render(request, "notes/note_list.html", context)
 
 
-def view_note(request, note_id):
+def note_view(request, note_id):
     note = get_object_or_404(Note, pk=note_id)
     context = {"note": note}
 
-    return render(request, "notes/view_note.html", context)
+    return render(request, "notes/note_view.html", context)
 
 
-def create_note(request):
+def note_create(request):
     if request.method == "POST":
         form = NoteForm(request.POST)
         if form.is_valid():
             note = form.save()
             note.save()
-            return redirect("index")
+            return redirect("list")
     else:
         form = NoteForm()
     context = {"form": form}
 
-    return render(request, "notes/create_note.html", context)
+    return render(request, "notes/note_create.html", context)
 
 
-def edit_note(request, note_id):
+def note_edit(request, note_id):
     note = get_object_or_404(Note, pk=note_id)
 
     if request.method == "POST":
@@ -42,19 +42,19 @@ def edit_note(request, note_id):
 
         if form.is_valid():
             form.save()
-            return redirect("index")
+            return redirect("list")
     else:
         form = NoteForm(instance=note)
     context = {"form": form, "note": note}
 
-    return render(request, "notes/edit_note.html", context)
+    return render(request, "notes/note_edit.html", context)
 
 
-def delete_note(request, note_id):
+def note_delete(request, note_id):
     note = get_object_or_404(Note, pk=note_id)
 
     if request.method == "POST":
         note.delete()
-        return redirect("index")
+        return redirect("list")
 
-    return redirect("index")
+    return redirect("list")

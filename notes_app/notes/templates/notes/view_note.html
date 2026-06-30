@@ -1,8 +1,0 @@
-<a href="{% url 'edit' note.id %}">Edit</a>
-<a href="{% url 'index' %}">Back</a>
-<form action="{% url 'delete' note.id %}" method="POST">
-    {% csrf_token %}
-    <button type="submit">Delete</button>
-</form>
-<p>{{ note.note_text }}</p>
-<p>{{ note.pub_date }}</p>
