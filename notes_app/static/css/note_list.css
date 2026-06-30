@@ -1,0 +1,59 @@
+.notes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.note-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.note-card-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--primary);
+}
+
+.note-card:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.note-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 16px 22px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.note-card-text {
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.note-card-arrow {
+    color: var(--text-muted);
+    margin-left: 12px;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .15s, transform .15s;
+}
+.note-card:hover .note-card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}

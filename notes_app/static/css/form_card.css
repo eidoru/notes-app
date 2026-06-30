@@ -1,0 +1,63 @@
+.form-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px;
+}
+
+.form-group { margin-bottom: 24px; }
+
+.form-label {
+    display: block;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* Django renders CharField as <input>, Textarea as <textarea> */
+.form-group input[type="text"],
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: #FAFBFF;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+    resize: vertical;
+}
+
+.form-group textarea { min-height: 140px; }
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+    background: white;
+}
+
+.form-group input[type="text"]::placeholder,
+.form-group textarea::placeholder { color: #A0AEC0; }
+
+/* Django error list */
+.errorlist { list-style: none; margin-top: 6px; }
+.errorlist li {
+    font-size: .8125rem;
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.errorlist li::before { content: '⚠'; font-size: .75rem; }
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

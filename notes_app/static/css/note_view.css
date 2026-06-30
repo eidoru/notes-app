@@ -1,0 +1,58 @@
+.note-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.note-actions .spacer { flex: 1; }
+
+.note-paper {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    padding: 40px 40px 48px 68px;
+}
+
+/* Ruled lines — one every 32 px */
+.paper-lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        #E0E7FF   31px,
+        #E0E7FF   32px
+    );
+    pointer-events: none;
+}
+
+/* Red left-margin line */
+.paper-margin {
+    position: absolute;
+    left: 56px; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(239,68,68,.28);
+    pointer-events: none;
+}
+
+.paper-content { position: relative; z-index: 1; }
+
+.note-text-body {
+    font-size: 1.0625rem;
+    line-height: 2rem; /* 32 px — matches the ruled grid */
+    color: var(--text);
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    min-height: 192px; /* at least 6 lines visible */
+}
+
+.note-date {
+    font-size: .8125rem;
+    color: var(--text-muted);
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
