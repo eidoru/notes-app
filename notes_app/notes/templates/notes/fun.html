@@ -1,0 +1,135 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}Fun — Notes{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">A little inspiration</h1>
+    <p class="page-subtitle">A random cat fact and anime quote to spark your next note.</p>
+</div>
+
+<style>
+    .fun-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 640px;
+    }
+    @media (min-width: 720px) {
+        .fun-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .fun-card {
+        border: 1px solid rgba(0,0,0,0.1);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-height: 180px;
+    }
+    .fun-card-title {
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .fun-card-body {
+        flex: 1;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    .fun-card-body.is-error {
+        color: #b3261e;
+    }
+    .fun-quote-attribution {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        opacity: 0.7;
+    }
+    .fun-card-actions {
+        display: flex;
+        justify-content: flex-end;
+    }
+</style>
+
+<div class="fun-grid">
+    <div class="fun-card">
+        <div class="fun-card-title">🐱 Cat fact</div>
+        <div class="fun-card-body" id="cat-fact-body">Loading a cat fact…</div>
+        <div class="fun-card-actions">
+            <button type="button" class="btn btn-ghost" id="cat-fact-btn">New fact</button>
+        </div>
+    </div>
+
+    <div class="fun-card">
+        <div class="fun-card-title">🎬 Anime quote</div>
+        <div class="fun-card-body" id="anime-quote-body">Loading an anime quote…</div>
+        <div class="fun-card-actions">
+            <button type="button" class="btn btn-ghost" id="anime-quote-btn">New quote</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function loadCatFact() {
+        const body = document.getElementById('cat-fact-body');
+        const btn = document.getElementById('cat-fact-btn');
+        body.classList.remove('is-error');
+        body.textContent = 'Fetching…';
+        btn.disabled = true;
+
+        try {
+            const response = await fetch("{% url 'api_cat_fact' %}");
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Request failed');
+            body.textContent = data.fact;
+        } catch (err) {
+            body.classList.add('is-error');
+            body.textContent = 'Could not load a cat fact right now.';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    async function loadAnimeQuote() {
+        const body = document.getElementById('anime-quote-body');
+        const btn = document.getElementById('anime-quote-btn');
+        body.classList.remove('is-error');
+        body.textContent = 'Fetching…';
+        btn.disabled = true;
+
+        try {
+            const response = await fetch("{% url 'api_anime_quote' %}");
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Request failed');
+
+            body.innerHTML = '';
+            const quoteText = document.createElement('span');
+            quoteText.textContent = '“' + data.content + '”';
+            const attribution = document.createElement('span');
+            attribution.className = 'fun-quote-attribution';
+            attribution.textContent = '— ' + data.character + ', ' + data.anime;
+
+            body.appendChild(quoteText);
+            body.appendChild(attribution);
+        } catch (err) {
+            body.classList.add('is-error');
+            body.textContent = 'Could not load an anime quote right now.';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    document.getElementById('cat-fact-btn').addEventListener('click', loadCatFact);
+    document.getElementById('anime-quote-btn').addEventListener('click', loadAnimeQuote);
+
+    loadCatFact();
+    loadAnimeQuote();
+</script>
+
+{% endblock %}
