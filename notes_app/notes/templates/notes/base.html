@@ -17,7 +17,10 @@
             <div class="logo-mark">✦</div>
             Notes
         </a>
-        <a href="{% url 'create' %}" class="btn btn-primary">+ New note</a>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+            <a href="{% url 'fun' %}" class="btn btn-ghost">🐱 Fun</a>
+            <a href="{% url 'create' %}" class="btn btn-primary">+ New note</a>
+        </div>
     </div>
 </header>
 
